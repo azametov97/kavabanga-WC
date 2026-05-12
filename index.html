@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Сообщить о проблеме - KAVABANGA</title>
+    
+    <!-- Подключаем Tailwind CSS через CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Настройка Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Подключаем шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .issue-btn.selected {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: scale(1.02);
+        }
+        
+        /* Стили для чекбокса внутри кнопки */
+        .issue-checkbox {
+            transition: all 0.2s;
+        }
+        .issue-btn.selected .issue-checkbox {
+            background: white;
+            border-color: white;
+        }
+        .issue-btn.selected .issue-checkbox svg {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-[#111] text-white min-h-[100dvh] flex justify-center items-center antialiased">
+    
+    <!-- Главный контейнер приложения. На мобилках занимает весь экран, на десктопе выглядит как телефон -->
+    <div class="relative w-full h-[100dvh] sm:h-[844px] sm:max-h-[100dvh] sm:w-[390px] sm:rounded-[40px] sm:border-[8px] sm:border-black overflow-hidden flex flex-col bg-[#4A4843] shadow-2xl">
+        
+        <!-- Верхняя часть с картинкой -->
+        <div class="relative w-full h-[35%] sm:h-[300px] shrink-0 bg-[url('./bg-top.webp')] bg-cover bg-center bg-no-repeat">
+            <!-- Градиентная тень сверху для читаемости хедера -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-transparent h-[70%] pointer-events-none"></div>
+            
+            <!-- Шапка (Header) -->
+            <header class="absolute top-0 left-0 w-full flex justify-between items-center px-4 py-5 z-20">
+                <!-- Кнопка Telegram -->
+                <a href="https://t.me/kavabangacrimea" class="px-4 py-1.5 rounded-[20px] bg-black/40 backdrop-blur-md text-[13px] font-medium tracking-wide transition-colors hover:bg-black/60 border border-white/5">телеграм</a>
+                
+                <!-- Логотип KAVABANGA -->
+                <div class="flex flex-col items-center justify-center">
+                    <img src="./главный лого светлый 1.svg" alt="KAVABANGA" class="h-[22px] w-auto object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" />
+                </div>
+
+                <!-- Кнопка Таплинк -->
+                <a href="https://link.kavabanga-dessert.ru" class="px-4 py-1.5 rounded-[20px] bg-black/40 backdrop-blur-md text-[13px] font-medium tracking-wide transition-colors hover:bg-black/60 border border-white/5">таплинк</a>
+            </header>
+        </div>
+
+        <!-- Обертка для динамического контента (Стейты) -->
+        <div class="relative flex-1 w-full flex flex-col bg-[#4A4843]">
+            
+            <!-- Стейт 1: Главный экран (Выбор проблемы) -->
+            <main id="state-form" class="absolute inset-0 z-10 flex flex-col items-center px-5 pb-6 transition-all duration-500 overflow-y-auto">
+                <div class="flex-1 flex flex-col items-center w-full mt-4">
+                    
+                    <!-- Пилл с локацией -->
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] bg-white/5 border border-white/10 text-[11px] font-medium text-white/90 uppercase tracking-wider">
+                            <svg class="w-[14px] h-[14px] opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span id="shop-location">Локация</span>
+                        </div>
+                    </div>
+
+                    <h1 class="text-[24px] font-semibold text-center mb-3 leading-[1.2] tracking-tight">Приносим извинения</h1>
+                    <p class="text-[13px] text-center text-white/70 mb-6 leading-[1.4] font-light max-w-[280px]">Пожалуйста, расскажите, что именно не так — мы оперативно всё исправим и не допустим этого в будущем.</p>
+
+                    <!-- Варианты проблем -->
+                    <div class="flex flex-col gap-3 w-full mb-6">
+                        <button class="issue-btn group w-full p-4 rounded-[16px] bg-white/5 border border-white/10 text-white font-medium transition-all duration-300 flex items-center gap-4 text-left" data-issue="Грязно">
+                            <div class="issue-checkbox w-6 h-6 rounded-full border border-white/30 flex items-center justify-center shrink-0">
+                                <svg class="w-3.5 h-3.5 text-black opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <span class="text-[15px]">Грязно</span>
+                        </button>
+                        
+                        <button class="issue-btn group w-full p-4 rounded-[16px] bg-white/5 border border-white/10 text-white font-medium transition-all duration-300 flex items-center gap-4 text-left" data-issue="Нет бумаги / мыла / салфеток">
+                            <div class="issue-checkbox w-6 h-6 rounded-full border border-white/30 flex items-center justify-center shrink-0">
+                                <svg class="w-3.5 h-3.5 text-black opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <span class="text-[15px]">Нет бумаги / мыла / салфеток</span>
+                        </button>
+                        
+                        <button class="issue-btn group w-full p-4 rounded-[16px] bg-white/5 border border-white/10 text-white font-medium transition-all duration-300 flex items-center gap-4 text-left" data-issue="Запах">
+                            <div class="issue-checkbox w-6 h-6 rounded-full border border-white/30 flex items-center justify-center shrink-0">
+                                <svg class="w-3.5 h-3.5 text-black opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <span class="text-[15px]">Запах</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Кнопки действий -->
+                <div class="w-full flex flex-col gap-3 mt-auto pt-4">
+                    <!-- Кнопка отправить (изначально отключена) -->
+                    <button id="btn-submit" disabled class="w-full py-[18px] rounded-[2rem] bg-white text-black font-semibold text-[16px] transition-all duration-300 disabled:opacity-50 disabled:scale-100 hover:scale-[1.02] active:scale-[0.98]">
+                        Отправить жалобу
+                    </button>
+                </div>
+            </main>
+
+            <!-- Стейт 2: Экран успеха -->
+            <div id="state-feedback" class="absolute inset-0 z-20 flex flex-col items-center px-5 opacity-0 pointer-events-none transition-all duration-500 translate-y-4 pb-6">
+                
+                <div class="flex-1 w-full flex items-center justify-center">
+                    <div class="w-full flex flex-col items-center text-center mt-4">
+                        <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <h2 id="feedback-title" class="text-[24px] font-semibold mb-3 leading-[1.2]">Спасибо, что делаете<br>нас лучше!</h2>
+                        <p id="feedback-text" class="text-[13px] text-white/70 mb-auto leading-[1.4] font-light">Мы уже передали информацию администратору. Ситуация будет исправлена в ближайшие минуты.</p>
+                    </div>
+                </div>
+                
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Логика приложения (Стейт-машина) -->
+    <script>
+        // --- КОНФИГУРАЦИЯ КОФЕЕН ---
+        const shopsConfig = {
+            'ak-mechet': {
+                locationName: 'Ак-мечеть',
+            },
+            'evpatoria': {
+                locationName: 'Евпатория',
+            },
+            'bakhchisaray': {
+                locationName: 'Бахчисарай',
+            },
+            'franko': {
+                locationName: 'на Франко',
+            },
+            'pushkina': {
+                locationName: 'на Пушкина',
+            },
+            'saki': {
+                locationName: 'Саки',
+            },
+            'default': {
+                locationName: 'Симферополь',
+            }
+        };
+
+        // --- ТЕЛЕГРАМ НАСТРОЙКИ ---
+        // Используем базовую обфускацию, чтобы парсеры не украли токен в открытом виде
+        const TG_BOT_TOKEN = atob('ODA3NzYxMDE1MTpBQUhsTHZCTm9ZSjZwc0lSWWNEcC1aZGxraHIxRFNZZnl5QQ==');
+        const TG_CHAT_ID = '-5155949106'; // ID группы "Отзывы от людей кавабанга"
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Читаем URL параметры (?shop=ak-mechet)
+            const urlParams = new URLSearchParams(window.location.search);
+            const shopId = urlParams.get('shop') || 'default';
+            const currentShop = shopsConfig[shopId] || shopsConfig['default'];
+
+            // Устанавливаем локацию в пилл
+            const locSpan = document.getElementById('shop-location');
+            if (locSpan) {
+                locSpan.textContent = currentShop.locationName;
+            }
+
+            const submitBtn = document.getElementById('btn-submit');
+            const stateForm = document.getElementById('state-form');
+            const stateFeedback = document.getElementById('state-feedback');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackText = document.getElementById('feedback-text');
+
+            
+            const issueBtns = document.querySelectorAll('.issue-btn');
+            const selectedIssues = new Set();
+
+            // Обработка выбора проблем
+            issueBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const issue = btn.dataset.issue;
+                    
+                    if (selectedIssues.has(issue)) {
+                        selectedIssues.delete(issue);
+                        btn.classList.remove('selected');
+                    } else {
+                        selectedIssues.add(issue);
+                        btn.classList.add('selected');
+                    }
+                    
+                    // Активируем кнопку если выбрана хотя бы одна проблема
+                    submitBtn.disabled = selectedIssues.size === 0;
+                });
+            });
+
+            // Отправка данных в Telegram
+            async function saveReportToTelegram(issues) {
+                if (TG_CHAT_ID === 'YOUR_CHAT_ID') return;
+
+                const shopName = 'КАВАБАНГА ' + currentShop.locationName.toUpperCase();
+                
+                const issuesList = Array.from(issues).map(i => `— ${i}`).join('\n');
+                
+                let text = `🚨 <b>Жалоба на уборную!</b>\n\n📍 Кофейня: <b>${shopName}</b>\n📅 Время: ${new Date().toLocaleString('ru-RU', {timeZone: 'Europe/Moscow'})}`;
+                text += `\n\n⚠️ <b>Проблема:</b>\n${issuesList}`;
+
+                try {
+                    await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            chat_id: TG_CHAT_ID,
+                            text: text,
+                            parse_mode: 'HTML'
+                        })
+                    });
+                } catch (e) {
+                    console.error('Ошибка отправки в Telegram:', e);
+                }
+            }
+
+            // Обработка клика "Отправить жалобу"
+            submitBtn.addEventListener('click', () => {
+                if (selectedIssues.size === 0) return;
+
+                // Антиспам: не больше 2 раз в час
+                let timestamps = JSON.parse(localStorage.getItem('kava_toilet_reports') || '[]');
+                const oneHourAgo = Date.now() - 3600000;
+                timestamps = timestamps.filter(t => t > oneHourAgo);
+                
+                if (timestamps.length >= 2) {
+                    // Спам блок
+                    stateForm.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                    setTimeout(() => {
+                        document.querySelector('#state-feedback svg').parentElement.style.display = 'none';
+                        feedbackTitle.innerHTML = 'Стоп! 🛑';
+                        feedbackText.innerHTML = 'Вы уже отправили несколько сообщений за последний час.<br>Пожалуйста, попробуйте позже.';
+
+                        stateFeedback.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                        stateFeedback.classList.add('opacity-100', 'translate-y-0');
+                    }, 400);
+                    return;
+                }
+
+                // Отправляем в ТГ
+                saveReportToTelegram(selectedIssues);
+
+                // Сохраняем время
+                timestamps.push(Date.now());
+                localStorage.setItem('kava_toilet_reports', JSON.stringify(timestamps));
+
+                // Показываем финальный экран
+                stateForm.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                
+                setTimeout(() => {
+                    stateFeedback.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    stateFeedback.classList.add('opacity-100', 'translate-y-0');
+                }, 400); 
+            });
+        });
+    </script>
+</body>
+</html>
